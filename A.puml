@@ -1,0 +1,294 @@
+@startuml
+title Diagramme de composants — Plateforme générique de partage de ressources
+
+' =================================================
+' CONFIGURATION GENERALE
+' =================================================
+top to bottom direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam componentStyle uml2
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam ArrowColor #555555
+skinparam ComponentBorderColor #555555
+skinparam ComponentBackgroundColor #F5F6F8
+skinparam PackageBorderColor #777777
+skinparam PackageBackgroundColor white
+skinparam nodesep 25
+skinparam ranksep 30
+skinparam padding 4
+
+' =================================================
+' SYSTEME PRINCIPAL
+' =================================================
+rectangle "Plateforme générique de partage de ressources" as SYS {
+
+' =================================================
+' COLONNE 1 : ACTEURS ET RESERVATIONS
+' =================================================
+
+component "Acteurs\n\nActor, User\nMembership, Organization" as ACT
+
+component "Réservations\n\nDemandes, file d'attente\nReservation, Availability" as RES
+
+component "Authentification SSO\n\nAdaptateur SSO\n(vue interne)" as SSO {
+    portin pAuth
+    portout pIdp
+}
+
+' =================================================
+' COLONNE 2 : GESTION DES RESSOURCES
+' =================================================
+
+component "Ressources\n\nResource, ResourceGroup\nResourceState, Site" as RESS
+
+component "Événements\net observateurs\n\nEventSubject, HistoryRecorder\nRequestReplanner" as EVT
+
+component "Cycle de vie\n\nLifecycleManager\nLifecycleEvent" as CYCLE
+
+component "Règles d'usage\net quotas\n\ncontrôle d'accès" as USAGE
+
+component "Exécution\n\nExecutionService\nUsageSession\nConsumptionRecord" as EXEC
+
+component "Tarification\n\nPricingEngine\nIPricingRule, Cost" as TARIF
+
+' =================================================
+' COLONNE 3 : SERVICES ET METAMODELE
+' =================================================
+
+component "Incidents\n\nIncident, MaintenanceRecord" as INC
+
+component "Géolocalisation\n\nAdaptateur GPS\n(vue interne)" as GEO {
+    portin pLoc
+    portout pGps
+}
+
+component "Notification" as NOTIF {
+    portin pNotif
+    portout pSms
+    component "SmsGatewayAdapter" as SMSAD
+}
+
+component "Métamodèle\n\nConfiguration, ResourceType\nStateDefinition\nStateTransition\nBusinessRule\nAccessRule, UsageRule" as META
+
+component "Paiement" as PAY {
+    portin pPaiement
+    portout pSdk
+    component "PaymentSdkAdapter" as PAYAD
+}
+
+component "Connecteur Ressource\n\nAdaptateur machine\n(vue interne)" as CONN {
+    portin pConn
+    portout pCible
+}
+
+' =================================================
+' COLONNE 4 : CONSTRUCTION ET REGLES
+' =================================================
+
+component "Construction et règles\n\nConfigurationBuilder\nConfigurationDirector\nRuleExpression" as BUILD
+
+' =================================================
+' INTERFACES
+' =================================================
+
+() "IReservation" as IRES
+() "IAuthentication" as IAUTH
+() "IIdentityProvider" as IIDP
+
+() "IResourceComponent" as IRESOURCE
+() "IEventPublisher" as IEVENT
+() "ILifecycle" as ILIFE
+() "ILifecycleObserver" as IOBSERVER
+() "IUsageRule" as IUSAGE
+() "IBusinessRule" as IBUSINESS
+
+() "IExecution" as IEXEC
+() "PricingStrategy" as IPRICE
+() "IPricingRule" as IPRICING
+
+() "IIncident" as IINCIDENT
+() "ILocationProvider" as ILOCATION
+() "IGpsService" as IGPS
+
+() "INotifier" as INOTIFY
+() "ExternalSmsGateway" as ISMS
+
+() "IConfiguration" as ICONFIG
+() "ConfigurationBuilder" as IBUILDER
+() "RuleExpression" as IRULE
+
+() "IPaymentProvider" as IPAYMENT
+() "ExternalPaymentSdk" as ISDK
+
+() "IResourceConnector" as ICONNECT
+() "IResourceConnection" as ICONNECTION
+
+' =================================================
+' CONNEXIONS ENTRE LES COMPOSANTS
+' =================================================
+
+ACT -- IRES
+IRES -- RES
+
+ACT -- IAUTH
+IAUTH -- SSO
+
+SSO -- IIDP
+
+RES -- IRESOURCE
+IRESOURCE -- RESS
+
+RESS -- IINCIDENT
+IINCIDENT -- INC
+
+RES -- IEVENT
+IEVENT -- EVT
+
+EVT -- IOBSERVER
+IOBSERVER -- CYCLE
+
+RES -- ILIFE
+ILIFE -- CYCLE
+
+RES -- IUSAGE
+IUSAGE -- USAGE
+
+USAGE -- IBUSINESS
+IBUSINESS -- META
+
+CYCLE -- ICONFIG
+META -- ICONFIG
+
+META -- IBUILDER
+IBUILDER -- BUILD
+
+META -- IRULE
+IRULE -- BUILD
+
+RES -- IEXEC
+IEXEC -- EXEC
+
+EXEC -- IPRICE
+IPRICE -- TARIF
+
+EXEC -- IPRICING
+IPRICING -- TARIF
+
+EXEC -- IPAYMENT
+IPAYMENT -- PAY
+
+EXEC -- ICONNECT
+ICONNECT -- CONN
+
+RES -- ILOCATION
+ILOCATION -- GEO
+
+EVT -- INOTIFY
+INOTIFY -- NOTIF
+
+' =================================================
+' DELEGATIONS ET REALISATIONS
+' =================================================
+
+NOTIF --> SMSAD : <<delegate>>
+SMSAD ..> ISMS : <<realize>>
+
+PAY --> PAYAD : <<delegate>>
+PAYAD ..> ISDK : <<realize>>
+
+' =================================================
+' NOTE ARCHITECTURALE
+' =================================================
+
+note right of BUILD
+  Remarque :
+
+  Les systèmes externes (SDK paiement,
+  machine, SMS, SSO, GPS) sont intégrés
+  via des ports dédiés pour préserver
+  le découplage.
+end note
+
+' =================================================
+' ORGANISATION DES COLONNES
+' =================================================
+
+together {
+    ACT
+    SSO
+    RES
+}
+
+together {
+    RESS
+    EVT
+    CYCLE
+    USAGE
+    EXEC
+    TARIF
+}
+
+together {
+    INC
+    GEO
+    NOTIF
+    META
+    PAY
+    CONN
+}
+
+together {
+    BUILD
+}
+
+' Alignements verticaux
+ACT -[hidden]down- SSO
+RESS -[hidden]down- EVT
+EVT -[hidden]down- CYCLE
+CYCLE -[hidden]down- USAGE
+USAGE -[hidden]down- EXEC
+EXEC -[hidden]down- TARIF
+
+INC -[hidden]down- GEO
+GEO -[hidden]down- NOTIF
+NOTIF -[hidden]down- META
+META -[hidden]down- PAY
+PAY -[hidden]down- CONN
+
+' =================================================
+' SYSTEMES EXTERNES
+' =================================================
+
+}
+
+component "Fournisseur d'identité SSO" as IDP <<externe>>
+component "Service GPS" as GPS <<externe>>
+component "Passerelle SMS / Email" as SMS <<externe>>
+component "SDK paiement" as SDK <<externe>>
+component "Machine / équipement" as MACHINE <<externe>>
+
+' Connexions vers les systèmes externes
+SSO -down- IDP : IIdentityProvider
+GEO -right- GPS : IGpsService
+NOTIF -right- SMS : ExternalSmsGateway
+PAY -right- SDK : ExternalPaymentSdk
+CONN -right- MACHINE : IResourceConnection
+
+' =================================================
+' LEGENDE
+' =================================================
+
+legend bottom
+  |= Symbole |= Signification |
+  | () | Interface fournie |
+  | Interface requise | Socket |
+  | □ | Port |
+  | --> | Délégation |
+  | ..> | Réalisation |
+  | Cadre pointillé | Système externe |
+endlegend
+
+@enduml

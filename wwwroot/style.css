@@ -1,0 +1,307 @@
+:root{
+  --paper:#F2EEFA; --ink:#241B4B; --marker:#FFD93D; --violet:#5B3FD0;
+  --line:#D8CFF0; --muted:#5D5683; --danger:#B3394A; --white:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 var(--text)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+
+header.top{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:3.75rem}
+.logo{font:800 1.5rem var(--display);text-decoration:none;letter-spacing:-.02em}
+.logo span{background:var(--marker);padding:0 .25em}
+nav{display:flex;gap:1.5rem}
+nav a{text-decoration:none;font-weight:600;padding:.25rem 0;border-bottom:3px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--violet)}
+
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(2.4rem,6.5vw,4.4rem);font-weight:800;max-width:15ch}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:700}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0}
+
+/* Hero */
+.hero{display:grid;gap:2.5rem;padding:4rem 0 3rem;align-items:center}
+@media(min-width:52rem){.hero{grid-template-columns:1.1fr .9fr}}
+.hero p.lead{margin-top:1.25rem;max-width:34rem;font-size:1.2rem;color:var(--muted)}
+.btn{display:inline-block;font:700 1rem var(--text);background:var(--ink);color:var(--paper);border:2px solid var(--ink);
+  padding:.7rem 1.3rem;border-radius:.5rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--violet);border-color:var(--violet)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.small{padding:.4rem .8rem;font-size:.9rem}
+.hero .btn{margin-top:1.75rem}
+
+/* Feuille de paroles : l'élément mémorable */
+.sheet{background:var(--white);border:2px solid var(--ink);border-radius:.5rem;padding:1.75rem 1.5rem;
+  box-shadow:6px 6px 0 var(--ink);transform:rotate(-1.2deg)}
+.sheet .line{font:600 1.45rem/1.5 var(--display)}
+.sheet .line.dim{color:#8f89b3}
+mark{background:linear-gradient(transparent 12%,var(--marker) 12%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .15em}
+.sheet .note{margin-top:1rem;border-top:2px dashed var(--line);padding-top:.9rem;font-size:.98rem;color:var(--muted)}
+.sheet .note b{color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+  .sheet mark{background-size:0% 100%;background-repeat:no-repeat;
+    background-image:linear-gradient(var(--marker),var(--marker));background-position:0 70%;
+    animation:hl .9s .4s ease-out forwards}
+  @keyframes hl{to{background-size:100% 78%}}
+}
+
+/* Sections */
+section.block{padding:2.5rem 0;border-top:2px solid var(--ink)}
+.count{color:var(--muted);margin:.5rem 0 1.5rem}
+.entries{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.entry{display:grid;gap:.15rem 1.25rem;background:var(--white);border:2px solid var(--ink);border-radius:.5rem;padding:.8rem 1rem;
+  grid-template-columns:1fr auto;align-items:baseline}
+.entry .w{font:700 1.2rem var(--display)}
+.entry .m{grid-column:1;color:var(--ink)}
+.entry .src{color:var(--muted);font-size:.9rem;grid-row:1;grid-column:2}
+.entry .x{grid-row:2;grid-column:2;justify-self:end}
+.empty{padding:1.25rem;border:2px dashed var(--line);border-radius:.5rem;color:var(--muted)}
+
+/* Formulaires */
+form.stack{display:grid;gap:1rem}
+.row{display:grid;gap:1rem}
+@media(min-width:44rem){.row.two{grid-template-columns:1fr 1fr}}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input[type=text]{font:inherit;padding:.65rem .8rem;border:2px solid var(--ink);border-radius:.5rem;background:var(--white);color:var(--ink);width:100%}
+input[type=text]::placeholder{color:#8f89b3}
+.hint{font-weight:400;color:var(--muted);font-size:.88rem}
+#msg{min-height:1.5rem;color:var(--muted)}
+#msg.err{color:var(--danger)}
+
+/* Chansons */
+.songs{display:grid;gap:2rem}
+.song{background:var(--white);border:2px solid var(--ink);border-radius:.5rem;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.song header{display:grid;grid-template-columns:7rem 1fr;gap:1.25rem;padding:1.25rem;border-bottom:2px solid var(--ink);align-items:center}
+@media(max-width:34rem){.song header{grid-template-columns:5rem 1fr}}
+.cover{position:relative;width:100%;aspect-ratio:1;border:2px solid var(--ink);border-radius:.4rem;background:var(--line) center/cover}
+.cover .face{position:absolute;right:-.6rem;bottom:-.6rem;width:42%;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:var(--marker) center/cover}
+.song h3 small{display:block;font:500 1rem var(--text);color:var(--muted);letter-spacing:0;margin-top:.25rem}
+.song audio{margin-top:.6rem;width:100%;max-width:20rem;height:2rem}
+.song .body{padding:1.25rem;display:grid;gap:1rem}
+.song .words{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.song .words li{display:flex;gap:.75rem;align-items:baseline;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:.5rem}
+.song .words b{font-family:var(--display);font-size:1.1rem}
+.song .words .txt{flex:1}
+.linkbtn{background:none;border:0;color:var(--danger);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;padding:.2rem}
+.addword{display:grid;gap:.75rem;padding-top:.75rem}
+@media(min-width:44rem){.addword{grid-template-columns:1fr 2fr auto;align-items:end}}
+
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:2px solid var(--ink);margin-top:2rem}
+
+/* =====================  EFFETS & ILLUSTRATIONS  ===================== */
+.progress{position:fixed;inset:0 0 auto 0;height:4px;background:var(--violet);transform-origin:0 50%;transform:scaleX(0);z-index:20}
+header.top{transition:box-shadow .25s}
+header.top.scrolled{box-shadow:0 6px 0 rgba(36,27,75,.08)}
+
+.btn{box-shadow:4px 4px 0 var(--violet);transition:transform .12s,box-shadow .12s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--violet)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--violet)}
+.btn.ghost{box-shadow:4px 4px 0 var(--ink)}
+
+/* Scène du hero : disque vinyle + feuille de paroles */
+.stage{position:relative;min-height:27rem}
+.stage .vinyl{position:absolute;right:-1.5rem;top:-.5rem;width:min(21rem,78%);height:auto;animation:spin 18s linear infinite;filter:drop-shadow(8px 8px 0 rgba(36,27,75,.18))}
+.stage .sheet{position:relative;margin-top:11rem;margin-right:2rem}
+.note-fx{position:absolute;color:var(--violet);animation:float 5s ease-in-out infinite}
+.note-fx.a{left:2%;top:3rem;width:2.6rem}
+.note-fx.b{left:38%;top:-1.2rem;width:2rem;animation-delay:-1.8s;color:var(--ink)}
+.note-fx.c{right:4%;bottom:-1.8rem;width:2.4rem;animation-delay:-3s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.sheet{--rx:0deg;--ry:0deg;transform:perspective(900px) rotate(-1.2deg) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .18s ease-out}
+
+/* Bandeau défilant */
+.ticker{border-block:2px solid var(--ink);background:var(--marker);overflow:hidden;white-space:nowrap;margin-top:1rem}
+.ticker .track{display:inline-flex;align-items:center;gap:2rem;padding:.85rem 0;animation:tick 34s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{font:800 1.6rem var(--display);letter-spacing:-.01em}
+.ticker svg{width:1.1rem;height:1.1rem;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Étapes : c'est une vraie suite, donc numérotée */
+.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.5rem}
+@media(min-width:52rem){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--white);border:2px solid var(--ink);border-radius:.5rem;padding:1.5rem;box-shadow:6px 6px 0 var(--ink);
+  transition:transform .2s,box-shadow .2s}
+.step:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.step svg{width:5rem;height:5rem;display:block;margin-bottom:1rem}
+.step .n{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--ink);color:var(--paper);font:700 .9rem var(--display);margin-right:.5rem}
+.step p{margin-top:.5rem;color:var(--muted)}
+
+/* En-tête de page avec casque */
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.pagehead svg{width:7.5rem;flex:none;animation:float 6s ease-in-out infinite}
+@media(max-width:34rem){.pagehead svg{display:none}}
+
+/* Apparition au défilement (seulement si JS actif) */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+
+/* Cartes chanson : vinyle derrière la pochette */
+.song header{grid-template-columns:9.8rem 1fr}
+.cover-wrap{position:relative;width:7.2rem;aspect-ratio:1}
+.cover-wrap .cover{position:relative;z-index:2;width:100%;transition:transform .3s}
+.song:hover .cover-wrap .cover{transform:rotate(-3deg) scale(1.03)}
+.cover .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 2.6rem var(--display);color:rgba(255,255,255,.9)}
+.disc{position:absolute;z-index:1;width:92%;left:2.4rem;top:4%;transition:left .45s cubic-bezier(.3,1.3,.5,1)}
+.song:hover .disc,.song.playing .disc{left:3.1rem}
+.song.playing .disc{animation:spin 2.4s linear infinite}
+.cover-wrap .face{z-index:3}
+@media(max-width:34rem){.song header{grid-template-columns:7rem 1fr}.cover-wrap{width:5rem}.disc{left:1.6rem}.song:hover .disc,.song.playing .disc{left:2.1rem}}
+
+/* Égaliseur visible quand la musique joue */
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:1.1rem;margin-left:.6rem;vertical-align:middle;opacity:0;transition:opacity .2s}
+.song.playing .eq{opacity:1}
+.eq i{display:block;width:4px;height:30%;background:var(--violet);border-radius:2px}
+.song.playing .eq i{animation:bar .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}.eq i:nth-child(4){animation-delay:-.15s!important}
+@keyframes bar{0%,100%{height:25%}50%{height:100%}}
+
+/* Mot qu'on vient d'ajouter : surlignage animé */
+.words li.fresh mark{background:none;background-image:linear-gradient(var(--marker),var(--marker));background-repeat:no-repeat;background-position:0 75%;animation:hl2 .8s ease-out forwards}
+@keyframes hl2{from{background-size:0 80%}to{background-size:100% 80%}}
+.words li{transition:background .2s,padding .2s}
+.words li:hover{background:#faf8ff;padding-left:.5rem}
+
+/* Chargement (squelettes) */
+.skel{height:13rem;border:2px solid var(--line);border-radius:.5rem;background:linear-gradient(100deg,#ebe5f8 30%,#f7f4fd 50%,#ebe5f8 70%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* Notifications */
+#toasts{position:fixed;right:1rem;bottom:1rem;display:grid;gap:.6rem;z-index:30;max-width:min(24rem,calc(100vw - 2rem))}
+.toast{background:var(--ink);color:var(--paper);padding:.8rem 1rem;border-radius:.5rem;border-left:6px solid var(--marker);
+  box-shadow:4px 4px 0 var(--violet);animation:toastin .35s cubic-bezier(.3,1.4,.5,1)}
+.toast.err{border-left-color:var(--danger)}
+@keyframes toastin{from{transform:translateY(16px) scale(.96);opacity:0}}
+
+main{animation:pagein .5s ease-out}
+@keyframes pagein{from{opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* =====================  VERSION 3 : pages, lecteur, effets  ===================== */
+body{background-color:var(--paper);background-image:radial-gradient(#DDD4F2 1.3px,transparent 1.3px);background-size:24px 24px}
+header.top{view-transition-name:hdr}
+#player{view-transition-name:plyr}
+a.src{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+a.src:hover{text-decoration-color:var(--violet);color:var(--violet)}
+
+/* Disque, pochette, artiste (communs) */
+.cover-wrap .face{position:absolute;right:-.6rem;bottom:-.6rem;width:42%;aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:var(--marker) center/cover;z-index:3}
+.playing .disc{animation:spin 2.4s linear infinite}
+.playing .eq{opacity:1}
+.playing .eq i{animation:bar .9s ease-in-out infinite}
+
+/* Bouton lecture rond */
+.playbtn{position:absolute;right:.4rem;bottom:.4rem;z-index:5;width:2.9rem;height:2.9rem;border-radius:50%;border:2px solid var(--ink);
+  background:var(--marker);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.playbtn:hover{transform:scale(1.1)}
+.playbtn:active{transform:scale(.95)}
+.playbtn svg{width:1.4rem;height:1.4rem}
+.playbtn.static{position:static;flex:none;width:2.6rem;height:2.6rem}
+.i-pause{display:none}
+.playing .playbtn .i-play,.is-playing #pl-toggle .i-play{display:none}
+.playing .playbtn .i-pause,.is-playing #pl-toggle .i-pause{display:block}
+.t-pause{display:none}.playing .t-play{display:none}.playing .t-pause{display:inline}
+
+/* Liste de chansons : titre + pochette seulement */
+.toolbar{margin:.5rem 0 0}
+.grid{display:grid;gap:1.75rem;grid-template-columns:repeat(auto-fill,minmax(11.5rem,1fr));margin-top:2rem}
+.grid .skel{height:15rem}
+.card{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:.5rem;padding:1rem 1rem 1.1rem;box-shadow:6px 6px 0 var(--ink);
+  overflow:hidden;transition:transform .2s,box-shadow .2s,background .3s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:radial-gradient(14rem circle at var(--mx,50%) var(--my,0),rgba(255,217,61,.5),transparent 60%)}
+.card:hover::before{opacity:1}
+.card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--ink)}
+.card.playing{background:#FFF8D2}
+.card .cover-wrap{width:100%;aspect-ratio:1}
+.card .cover-wrap .cover{width:84%}
+.card .disc{width:80%;left:12%;top:8%}
+.card:hover .disc,.card.playing .disc{left:20%}
+.card h3{margin-top:1rem;font-size:1.2rem;position:relative;display:inline}
+.card a.stretch{text-decoration:none}
+.card a.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.card .eq{margin-left:.5rem}
+
+/* Page d'une chanson */
+.back{display:inline-block;margin:2rem 0 1.25rem;font-weight:700;text-decoration:none;border-bottom:3px solid var(--marker);transition:background .2s}
+.back:hover{background:var(--marker)}
+.song-hero{position:relative;display:grid;gap:2rem;padding:2rem;border:2px solid var(--ink);border-radius:.5rem;box-shadow:8px 8px 0 var(--ink);
+  overflow:hidden;background:var(--white);align-items:center}
+@media(min-width:44rem){.song-hero{grid-template-columns:17rem 1fr}}
+.song-hero::before{content:"";position:absolute;inset:-20%;background-image:var(--cover);background-size:cover;background-position:center;
+  filter:blur(40px) saturate(1.3);opacity:.35}
+.song-hero>*{position:relative}
+.song-hero .cover-wrap{width:12rem}
+.song-hero .disc{width:90%;left:5.5rem}
+.song-hero:hover .disc,.song-hero.playing .disc{left:7rem}
+.song-hero h1{font-size:clamp(2rem,5vw,3.4rem);max-width:none}
+.song-hero .eq{height:1.8rem;margin-left:.8rem}
+.song-hero .artist{font-size:1.25rem;color:var(--muted);margin:.5rem 0 1.5rem}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.wordhead{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:3rem 0 1.25rem;flex-wrap:wrap}
+.wordlist{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
+.wcard{position:relative;display:grid;gap:.35rem;background:var(--white);border:2px solid var(--ink);border-radius:.5rem;padding:1rem 1.1rem;
+  transition:transform .2s,box-shadow .2s}
+.wcard:hover{transform:translate(-2px,-2px) rotate(-.4deg);box-shadow:5px 5px 0 var(--ink)}
+.wcard .w{font:800 1.4rem var(--display)}
+.wcard .x{justify-self:start;padding:0;margin-top:.3rem}
+.wcard.fresh mark{background:none;background-image:linear-gradient(var(--marker),var(--marker));background-repeat:no-repeat;background-position:0 75%;animation:hl2 .8s ease-out forwards}
+.quiz .wcard{cursor:pointer}
+.quiz .wcard .m{filter:blur(8px);transition:filter .3s;user-select:none}
+.quiz .wcard.show .m{filter:none;user-select:auto}
+.card-form{margin-top:2rem;padding:1.25rem;background:var(--white);border:2px solid var(--ink);border-radius:.5rem}
+
+/* Boîte d'ajout */
+dialog{border:2px solid var(--ink);border-radius:.5rem;box-shadow:8px 8px 0 var(--ink);padding:1.5rem;width:min(34rem,calc(100% - 2rem));background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(36,27,75,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.92) translateY(10px);opacity:0}}
+.dlg-actions{display:flex;gap:.8rem;justify-content:flex-end;flex-wrap:wrap}
+
+/* Lecteur permanent */
+#player{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);width:min(46rem,calc(100vw - 1.5rem));z-index:25;display:flex;align-items:center;gap:.9rem;
+  background:var(--white);border:2px solid var(--ink);border-radius:.75rem;padding:.6rem .9rem;box-shadow:6px 6px 0 var(--ink);animation:plin .45s cubic-bezier(.3,1.3,.5,1)}
+#player[hidden]{display:none}
+@keyframes plin{from{transform:translate(-50%,150%)}}
+.pl-cover{position:relative;width:3rem;height:3rem;border-radius:50%;border:2px solid var(--ink);background:center/cover;flex:none}
+.pl-cover::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.is-playing .pl-cover{animation:spin 6s linear infinite}
+.pl-info{min-width:0;display:grid;line-height:1.3;flex:0 1 10rem}
+.pl-info b,.pl-info span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-info span{font-size:.85rem;color:var(--muted)}
+#pl-seek{flex:1;min-width:3rem;accent-color:var(--violet);cursor:pointer}
+.linkbtn.plain{color:var(--ink);text-decoration:none;font-weight:600}
+.linkbtn.plain:hover{color:var(--violet);text-decoration:underline}
+@media(max-width:36rem){.pl-info{flex-basis:6rem}#pl-open{display:none}}
+body.has-player footer{padding-bottom:7rem}
+
+/* Confettis */
+.confetti{position:fixed;width:8px;height:12px;border:1.5px solid var(--ink);z-index:40;pointer-events:none;animation:conf .9s ease-out forwards}
+@keyframes conf{to{transform:translate(var(--dx),calc(var(--dy) + 90px)) rotate(var(--r));opacity:0}}
+
+/* Prononciation */
+.whead{display:flex;align-items:center;gap:.6rem}
+.ipa{font-size:.95rem;color:var(--muted);min-height:1.2em}
+.say{flex:none;display:inline-grid;place-items:center;width:2rem;height:2rem;margin-left:.4rem;border-radius:50%;border:2px solid var(--ink);
+  background:var(--white);color:var(--ink);cursor:pointer;vertical-align:middle;transition:transform .15s,background .2s,color .2s}
+.whead .say{margin-left:0}
+.say svg{width:1.05rem;height:1.05rem}
+.say:hover{background:var(--marker);transform:scale(1.1)}
+.say.busy{opacity:.55;cursor:progress}
+.say.speaking{background:var(--violet);color:var(--white);border-color:var(--violet)}
+.say .w1,.say .w2{opacity:.35}
+.say.speaking .w1{animation:wave .7s infinite}
+.say.speaking .w2{animation:wave .7s .25s infinite}
+@keyframes wave{50%{opacity:1}}

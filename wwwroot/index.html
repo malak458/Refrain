@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refrain – apprendre l’anglais avec des chansons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#/"><span>Refrain</span></a>
+  <nav><a href="#/">Accueil</a><a href="#/songs">Mes chansons</a></nav>
+</div></header>
+
+<main id="view" aria-live="polite"></main>
+
+<footer><div class="wrap">Vos données restent sur votre ordinateur, dans le fichier refrain.db. Pochettes, photos et extraits audio : API Deezer (gratuite).</div></footer>
+
+<!-- Lecteur permanent : la musique continue quand on change de page -->
+<audio id="audio" preload="none"></audio>
+<div id="player" hidden>
+  <div class="pl-cover" id="pl-cover"></div>
+  <div class="pl-info"><b id="pl-title"></b><span id="pl-artist"></span></div>
+  <button id="pl-toggle" class="playbtn static" aria-label="Lecture ou pause"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+  <input type="range" id="pl-seek" min="0" max="1000" value="0" aria-label="Position dans l’extrait">
+  <a id="pl-open" class="linkbtn plain" href="#/songs">Ouvrir</a>
+  <button id="pl-close" class="linkbtn plain" aria-label="Fermer le lecteur">Fermer</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="add-song" class="stack">
+    <h2 id="dlg-title">Ajouter une chanson</h2>
+    <label>Titre de la chanson
+      <input type="text" id="title" required placeholder="Stupid song">
+    </label>
+    <label>Artiste <span class="hint">(facultatif, aide à trouver la bonne chanson)</span>
+      <input type="text" id="artist" placeholder="Olivia">
+    </label>
+    <p id="msg" role="status"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" type="button" data-close-dlg>Annuler</button>
+      <button class="btn" type="submit">Ajouter la chanson</button>
+    </div>
+  </form>
+</dialog>
+
+<template id="t-home">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Apprenez l’anglais mot par mot, chanson par chanson.</h1>
+      <p class="lead">Notez les mots que vous découvrez dans vos chansons préférées, avec leur signification. Refrain retrouve la pochette et la photo de l’artiste pour vous.</p>
+      <a class="btn" href="#/songs">Ajouter une chanson</a>
+    </div>
+    <div class="stage">
+      <svg class="vinyl" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="196" fill="#241B4B"/>
+        <circle cx="200" cy="200" r="172" fill="none" stroke="#3A2F6B" stroke-width="3"/>
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#3A2F6B" stroke-width="3"/>
+        <circle cx="200" cy="200" r="128" fill="none" stroke="#3A2F6B" stroke-width="3"/>
+        <circle cx="200" cy="200" r="106" fill="none" stroke="#3A2F6B" stroke-width="3"/>
+        <path d="M60 120 A160 160 0 0 1 150 50" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+        <path d="M340 280 A160 160 0 0 1 250 350" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="200" cy="200" r="72" fill="#FFD93D"/>
+        <circle cx="200" cy="200" r="58" fill="none" stroke="#241B4B" stroke-width="2" stroke-dasharray="3 6"/>
+        <circle cx="200" cy="200" r="9" fill="#F2EEFA"/>
+      </svg>
+      <svg class="note-fx a" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v12.3A3.5 3.5 0 1 0 11 18.5V8h7V3H9z"/></svg>
+      <svg class="note-fx b" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v12.3A3.5 3.5 0 1 0 11 18.5V8h7V3H9z"/></svg>
+      <svg class="note-fx c" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 3v12.3A3.5 3.5 0 1 0 11 18.5V8h7V3H9z"/></svg>
+      <div class="sheet" aria-label="Exemple de mot annoté">
+        <p class="line dim">Play it again, the night is long</p>
+        <p class="line">Your voice is still <mark>lingering</mark> in the hall</p>
+        <p class="note"><b>lingering</b> : qui s’attarde, qui persiste</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>lingering</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>whisper</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>wanderlust</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>bittersweet</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>heartbeat</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>daydream</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>overcome</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>stumble</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>rewind</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>goosebumps</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>lingering</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>whisper</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>wanderlust</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>bittersweet</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>heartbeat</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>daydream</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>overcome</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>stumble</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>rewind</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg><span>goosebumps</span><svg viewBox="0 0 24 24" fill="#241B4B" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z"/></svg></div></div>
+
+<div class="wrap">
+  <section class="block" style="border-top:0">
+    <h2 class="rv">Comment ça marche</h2>
+    <ol class="steps">
+      <li class="step rv">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#241B4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="34" cy="40" r="26" fill="#241B4B"/><circle cx="34" cy="40" r="10" fill="#FFD93D"/><circle cx="34" cy="40" r="2" fill="#F2EEFA" stroke="none"/><circle cx="62" cy="20" r="13" fill="#FFD93D"/><path d="M62 14v12M56 20h12"/></svg>
+        <h3><span class="n">1</span>Ajoutez une chanson</h3>
+        <p>Tapez le titre. La pochette, la photo de l’artiste et un extrait audio arrivent tout seuls.</p>
+      </li>
+      <li class="step rv" style="--d:100ms">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#241B4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="14" width="64" height="52" rx="6" fill="#fff"/><path d="M18 28h30M18 40h44M18 52h26" stroke="#D8CFF0" stroke-width="4"/><path d="M34 37h22v8H34z" fill="#FFD93D" stroke="none"/><path d="M52 66l18-18 6 6-18 18-8 2z" fill="#5B3FD0"/></svg>
+        <h3><span class="n">2</span>Notez les mots</h3>
+        <p>Chaque mot inconnu reçoit sa signification, rangée avec la chanson où vous l’avez entendu.</p>
+      </li>
+      <li class="step rv" style="--d:200ms">
+        <svg viewBox="0 0 80 80" fill="none" stroke="#241B4B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="10" width="52" height="40" rx="6" fill="#D8CFF0" transform="rotate(-8 40 30)"/><rect x="14" y="26" width="52" height="40" rx="6" fill="#fff"/><path d="M30 47l8 8 14-16" stroke="#5B3FD0" stroke-width="5"/></svg>
+        <h3><span class="n">3</span>Retrouvez-les</h3>
+        <p>Votre carnet grandit à chaque chanson. Réécoutez l’extrait et relisez vos mots quand vous voulez.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2 class="rv">Derniers mots ajoutés</h2>
+    <p class="count" id="count">Chargement…</p>
+    <ul class="entries" id="recent"></ul>
+  </section>
+</div>
+
+</template>
+
+<script src="app.js"></script>
+<script src="fx.js"></script>
+<script src="spa.js"></script>
+</body>
+</html>
