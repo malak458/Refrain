@@ -2,7 +2,7 @@
 
 **Refrain** 
 Refrain est une application web éducative destinée aux enfants qui souhaitent améliorer leur anglais tout en s'amusant.
-![Page d'accueil de Refrain](screenshots/home/home.png.png)
+
 
 L'idée est simple : apprendre l'anglais à travers les chansons que l'on aime ! Les enfants peuvent découvrir de nouveaux mots, comprendre leur signification, apprendre leur prononciation et enrichir progressivement leur vocabulaire grâce à la musique.
 
@@ -20,6 +20,8 @@ Améliorer leur prononciation en écoutant les mots.
 Développer leur capacité de mémorisation grâce à la répétition.
 
 Réviser les mots appris de manière autonome et amusante.
+
+![Page d'accueil de Refrain](screenshots/home/home.png.png)
 
 ## Fonctionnalités
 
